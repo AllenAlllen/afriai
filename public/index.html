@@ -1,0 +1,509 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|    <meta charset="UTF-8">
+     5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6|    <title>AfriAI - Affordable AI API for Africa | DeepSeek, Qwen & More</title>
+     7|    <meta name="description" content="Access powerful Chinese AI models at 50% less than OpenAI. Pay with USDT. Built for African developers.">
+     8|    <style>
+     9|        * { margin: 0; padding: 0; box-sizing: border-box; }
+    10|        :root {
+    11|            --primary: #10B981;
+    12|            --primary-dark: #059669;
+    13|            --bg-dark: #0F172A;
+    14|            --bg-card: #1E293B;
+    15|            --text: #F1F5F9;
+    16|            --text-muted: #94A3B8;
+    17|            --accent: #F59E0B;
+    18|        }
+    19|        body {
+    20|            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    21|            background: var(--bg-dark);
+    22|            color: var(--text);
+    23|            line-height: 1.6;
+    24|        }
+    25|        /* Hero */
+    26|        .hero {
+    27|            min-height: 100vh;
+    28|            display: flex;
+    29|            align-items: center;
+    30|            justify-content: center;
+    31|            text-align: center;
+    32|            padding: 2rem;
+    33|            background: linear-gradient(135deg, #0F172A 0%, #1a1a2e 50%, #16213e 100%);
+    34|            position: relative;
+    35|            overflow: hidden;
+    36|        }
+    37|        .hero::before {
+    38|            content: '';
+    39|            position: absolute;
+    40|            width: 600px; height: 600px;
+    41|            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+    42|            top: -200px; right: -200px;
+    43|            border-radius: 50%;
+    44|        }
+    45|        .hero-content { max-width: 800px; position: relative; z-index: 1; }
+    46|        .hero h1 {
+    47|            font-size: 3.5rem;
+    48|            font-weight: 800;
+    49|            margin-bottom: 1rem;
+    50|            background: linear-gradient(135deg, var(--primary), #60A5FA);
+    51|            -webkit-background-clip: text;
+    52|            -webkit-text-fill-color: transparent;
+    53|        }
+    54|        .hero .subtitle {
+    55|            font-size: 1.3rem;
+    56|            color: var(--text-muted);
+    57|            margin-bottom: 2rem;
+    58|            max-width: 600px;
+    59|            margin-left: auto; margin-right: auto;
+    60|        }
+    61|        .badge {
+    62|            display: inline-block;
+    63|            background: rgba(16,185,129,0.15);
+    64|            color: var(--primary);
+    65|            padding: 0.4rem 1rem;
+    66|            border-radius: 2rem;
+    67|            font-size: 0.9rem;
+    68|            font-weight: 600;
+    69|            margin-bottom: 1.5rem;
+    70|            border: 1px solid rgba(16,185,129,0.3);
+    71|        }
+    72|        .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    73|        .btn {
+    74|            display: inline-block;
+    75|            padding: 0.9rem 2rem;
+    76|            border-radius: 0.5rem;
+    77|            font-size: 1.1rem;
+    78|            font-weight: 600;
+    79|            text-decoration: none;
+    80|            transition: all 0.3s;
+    81|            cursor: pointer;
+    82|            border: none;
+    83|        }
+    84|        .btn-primary { background: var(--primary); color: #fff; }
+    85|        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    86|        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+    87|        .btn-outline:hover { background: var(--primary); color: #fff; }
+    88|        /* Section */
+    89|        .section {
+    90|            padding: 5rem 2rem;
+    91|            max-width: 1200px;
+    92|            margin: 0 auto;
+    93|        }
+    94|        .section-title {
+    95|            text-align: center;
+    96|            font-size: 2.2rem;
+    97|            font-weight: 700;
+    98|            margin-bottom: 0.8rem;
+    99|        }
+   100|        .section-sub {
+   101|            text-align: center;
+   102|            color: var(--text-muted);
+   103|            margin-bottom: 3rem;
+   104|            font-size: 1.1rem;
+   105|        }
+   106|        /* Models Grid */
+   107|        .models-grid {
+   108|            display: grid;
+   109|            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+   110|            gap: 1.5rem;
+   111|        }
+   112|        .model-card {
+   113|            background: var(--bg-card);
+   114|            border-radius: 1rem;
+   115|            padding: 2rem;
+   116|            border: 1px solid rgba(255,255,255,0.05);
+   117|            transition: all 0.3s;
+   118|        }
+   119|        .model-card:hover {
+   120|            border-color: var(--primary);
+   121|            transform: translateY(-4px);
+   122|            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+   123|        }
+   124|        .model-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem; }
+   125|        .model-provider { color: var(--primary); font-size: 0.9rem; margin-bottom: 1rem; }
+   126|        .model-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+   127|        .price-row { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+   128|        .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+   129|        .price-label { font-size: 0.8rem; color: var(--text-muted); }
+   130|        .vs-price { color: var(--text-muted); text-decoration: line-through; font-size: 0.95rem; }
+   131|        /* Features */
+   132|        .features-grid {
+   133|            display: grid;
+   134|            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   135|            gap: 2rem;
+   136|        }
+   137|        .feature {
+   138|            text-align: center;
+   139|            padding: 2rem;
+   140|        }
+   141|        .feature-icon {
+   142|            font-size: 2.5rem;
+   143|            margin-bottom: 1rem;
+   144|        }
+   145|        .feature h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+   146|        .feature p { color: var(--text-muted); font-size: 0.95rem; }
+   147|        /* Compare Table */
+   148|        .compare-table {
+   149|            width: 100%;
+   150|            border-collapse: collapse;
+   151|            background: var(--bg-card);
+   152|            border-radius: 1rem;
+   153|            overflow: hidden;
+   154|        }
+   155|        .compare-table th, .compare-table td {
+   156|            padding: 1rem 1.5rem;
+   157|            text-align: left;
+   158|            border-bottom: 1px solid rgba(255,255,255,0.05);
+   159|        }
+   160|        .compare-table th {
+   161|            background: rgba(16,185,129,0.1);
+   162|            color: var(--primary);
+   163|            font-weight: 600;
+   164|        }
+   165|        .compare-table tr:hover { background: rgba(255,255,255,0.02); }
+   166|        .highlight { color: var(--primary); font-weight: 600; }
+   167|        /* USDT Section */
+   168|        .usdt-section {
+   169|            background: var(--bg-card);
+   170|            border-radius: 1.5rem;
+   171|            padding: 3rem;
+   172|            text-align: center;
+   173|            max-width: 700px;
+   174|            margin: 0 auto;
+   175|            border: 1px solid rgba(16,185,129,0.2);
+   176|        }
+   177|        .usdt-icon { font-size: 4rem; margin-bottom: 1rem; }
+   178|        .usdt-address {
+   179|            background: rgba(0,0,0,0.3);
+   180|            padding: 1rem 1.5rem;
+   181|            border-radius: 0.5rem;
+   182|            font-family: 'Courier New', monospace;
+   183|            font-size: 0.95rem;
+   184|            word-break: break-all;
+   185|            margin: 1rem 0;
+   186|            color: var(--accent);
+   187|        }
+   188|        /* Quickstart */
+   189|        .code-block {
+   190|            background: #0d1117;
+   191|            border-radius: 0.75rem;
+   192|            padding: 1.5rem;
+   193|            overflow-x: auto;
+   194|            font-family: 'Courier New', monospace;
+   195|            font-size: 0.9rem;
+   196|            line-height: 1.8;
+   197|            border: 1px solid rgba(255,255,255,0.05);
+   198|        }
+   199|        .code-block .comment { color: #6a737d; }
+   200|        .code-block .key { color: #ff7b72; }
+   201|        .code-block .string { color: #a5d6ff; }
+   202|        .code-block .url { color: #7ee787; }
+   203|        /* FAQ */
+   204|        .faq-item {
+   205|            background: var(--bg-card);
+   206|            border-radius: 0.75rem;
+   207|            margin-bottom: 1rem;
+   208|            overflow: hidden;
+   209|        }
+   210|        .faq-q {
+   211|            padding: 1.2rem 1.5rem;
+   212|            cursor: pointer;
+   213|            font-weight: 600;
+   214|            display: flex;
+   215|            justify-content: space-between;
+   216|            align-items: center;
+   217|        }
+   218|        .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--primary); }
+   219|        .faq-item.open .faq-q::after { content: '-'; }
+   220|        .faq-a {
+   221|            padding: 0 1.5rem 1.2rem;
+   222|            color: var(--text-muted);
+   223|            display: none;
+   224|        }
+   225|        .faq-item.open .faq-a { display: block; }
+   226|        /* Footer */
+   227|        footer {
+   228|            text-align: center;
+   229|            padding: 3rem 2rem;
+   230|            color: var(--text-muted);
+   231|            border-top: 1px solid rgba(255,255,255,0.05);
+   232|        }
+   233|        footer a { color: var(--primary); text-decoration: none; }
+   234|        /* Mobile */
+   235|        @media (max-width: 768px) {
+   236|            .hero h1 { font-size: 2.2rem; }
+   237|            .hero .subtitle { font-size: 1rem; }
+   238|            .section-title { font-size: 1.6rem; }
+   239|            .compare-table { font-size: 0.85rem; }
+   240|            .compare-table th, .compare-table td { padding: 0.7rem; }
+   241|        }
+   242|    </style>
+   243|</head>
+   244|<body>
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,23,42,0.95);backdrop-filter:blur(10px);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);">
+    <a href="/" style="font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,#10B981,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">🌍 AfriAI</a>
+    <div style="display:flex;gap:1rem;align-items:center;">
+        <a href="#pricing" style="color:#94A3B8;text-decoration:none;font-size:0.9rem;">Pricing</a>
+        <a href="/login.html" style="padding:0.5rem 1.2rem;background:#10B981;color:#fff;border-radius:0.4rem;text-decoration:none;font-weight:600;font-size:0.9rem;">Sign In</a>
+    </div>
+</nav>
+
+   245|
+   246|<!-- Hero -->
+   247|<section class="hero" style="padding-top:calc(60px + 2rem);">
+   248|    <div class="hero-content">
+   249|        <div class="badge">🌍 Built for Africa</div>
+   250|        <h1>Affordable AI APIs<br>for African Developers</h1>
+   251|        <p class="subtitle">Access state-of-the-art Chinese AI models at 50% less than OpenAI. Pay with USDT. No credit card needed.</p>
+   252|        <div class="cta-group">
+   253|            <a href="/login.html" class="btn btn-primary">Get Started Free</a>
+   254|            <a href="#pricing" class="btn btn-outline">View Pricing</a>
+   255|        </div>
+   256|    </div>
+   257|</section>
+   258|
+   259|<!-- Features -->
+   260|<section class="section">
+   261|    <h2 class="section-title">Why AfriAI?</h2>
+   262|    <p class="section-sub">Powerful models, African-friendly pricing, crypto-native payments</p>
+   263|    <div class="features-grid">
+   264|        <div class="feature">
+   265|            <div class="feature-icon">💰</div>
+   266|            <h3>50% Cheaper</h3>
+   267|            <p>Same quality as GPT-4, fraction of the cost. Built on DeepSeek, Qwen, and more.</p>
+   268|        </div>
+   269|        <div class="feature">
+   270|            <div class="feature-icon">💎</div>
+   271|            <h3>Pay with USDT</h3>
+   272|            <p>No credit card? No problem. Top up with USDT (TRC20/ERC20) instantly.</p>
+   273|        </div>
+   274|        <div class="feature">
+   275|            <div class="feature-icon">⚡</div>
+   276|            <h3>Low Latency</h3>
+   277|            <p>Optimized routing for African networks. Fast responses, reliable uptime.</p>
+   278|        </div>
+   279|        <div class="feature">
+   280|            <div class="feature-icon">🔌</div>
+   281|            <h3>OpenAI Compatible</h3>
+   282|            <p>Drop-in replacement. Change the base URL and you're done. Works with any OpenAI SDK.</p>
+   283|        </div>
+   284|    </div>
+   285|</section>
+   286|
+   287|<!-- Models -->
+   288|<section class="section" id="pricing">
+   289|    <h2 class="section-title">Available Models</h2>
+   290|    <p class="section-sub">World-class Chinese AI models at unbeatable prices</p>
+   291|    <div class="models-grid">
+   292|        <div class="model-card">
+   293|            <div class="model-name">DeepSeek V3</div>
+   294|            <div class="model-provider">DeepSeek</div>
+   295|            <div class="model-desc">Flagship model. Excels at coding, math, and reasoning. Competes with GPT-4o.</div>
+   296|            <div class="price-row">
+   297|                <div>
+   298|                    <div class="price">$0.80<span class="price-label"> /1M tokens</span></div>
+   299|                </div>
+   300|                <div class="vs-price">GPT-4: $2.50</div>
+   301|            </div>
+   302|        </div>
+   303|        <div class="model-card">
+   304|            <div class="model-name">DeepSeek R1</div>
+   305|            <div class="model-provider">DeepSeek</div>
+   306|            <div class="model-desc">Chain-of-thought reasoning model. Best for complex analysis and problem solving.</div>
+   307|            <div class="price-row">
+   308|                <div>
+   309|                    <div class="price">$1.50<span class="price-label"> /1M tokens</span></div>
+   310|                </div>
+   311|                <div class="vs-price">o1: $15.00</div>
+   312|            </div>
+   313|        </div>
+   314|        <div class="model-card">
+   315|            <div class="model-name">Qwen Max</div>
+   316|            <div class="model-provider">Alibaba Cloud</div>
+   317|            <div class="model-desc">Multilingual powerhouse. Excellent for African language tasks and translation.</div>
+   318|            <div class="price-row">
+   319|                <div>
+   320|                    <div class="price">$1.20<span class="price-label"> /1M tokens</span></div>
+   321|                </div>
+   322|                <div class="vs-price">GPT-4: $2.50</div>
+   323|            </div>
+   324|        </div>
+   325|        <div class="model-card">
+   326|            <div class="model-name">Qwen Plus</div>
+   327|            <div class="model-provider">Alibaba Cloud</div>
+   328|            <div class="model-desc">Fast and affordable. Great for chatbots, content generation, and daily tasks.</div>
+   329|            <div class="price-row">
+   330|                <div>
+   331|                    <div class="price">$0.35<span class="price-label"> /1M tokens</span></div>
+   332|                </div>
+   333|                <div class="vs-price">GPT-3.5: $0.50</div>
+   334|            </div>
+   335|        </div>
+   336|        <div class="model-card">
+   337|            <div class="model-name">GLM-4</div>
+   338|            <div class="model-provider">Zhipu AI</div>
+   339|            <div class="model-desc">Strong Chinese & English capabilities. Good for business and education apps.</div>
+   340|            <div class="price-row">
+   341|                <div>
+   342|                    <div class="price">$1.00<span class="price-label"> /1M tokens</span></div>
+   343|                </div>
+   344|                <div class="vs-price">GPT-4: $2.50</div>
+   345|            </div>
+   346|        </div>
+   347|        <div class="model-card">
+   348|            <div class="model-name">Doubao (Seed)</div>
+   349|            <div class="model-provider">ByteDance</div>
+   350|            <div class="model-desc">Ultra-low cost. Perfect for high-volume applications and startups on a budget.</div>
+   351|            <div class="price-row">
+   352|                <div>
+   353|                    <div class="price">$0.25<span class="price-label"> /1M tokens</span></div>
+   354|                </div>
+   355|                <div class="vs-price">GPT-3.5: $0.50</div>
+   356|            </div>
+   357|        </div>
+   358|    </div>
+   359|</section>
+   360|
+   361|<!-- Comparison -->
+   362|<section class="section">
+   363|    <h2 class="section-title">Price Comparison</h2>
+   364|    <p class="section-sub">See how much you save vs OpenAI</p>
+   365|    <table class="compare-table">
+   366|        <thead>
+   367|            <tr>
+   368|                <th>Capability</th>
+   369|                <th>OpenAI</th>
+   370|                <th>AfriAI</th>
+   371|                <th>You Save</th>
+   372|            </tr>
+   373|        </thead>
+   374|        <tbody>
+   375|            <tr>
+   376|                <td>GPT-4 class (text)</td>
+   377|                <td>$2.50 / 1M</td>
+   378|                <td class="highlight">$0.80 / 1M</td>
+   379|                <td class="highlight">68%</td>
+   380|            </tr>
+   381|            <tr>
+   382|                <td>Reasoning (o1-class)</td>
+   383|                <td>$15.00 / 1M</td>
+   384|                <td class="highlight">$1.50 / 1M</td>
+   385|                <td class="highlight">90%</td>
+   386|            </tr>
+   387|            <tr>
+   388|                <td>Fast chat (GPT-3.5 class)</td>
+   389|                <td>$0.50 / 1M</td>
+   390|                <td class="highlight">$0.25 / 1M</td>
+   391|                <td class="highlight">50%</td>
+   392|            </tr>
+   393|            <tr>
+   394|                <td>Embeddings</td>
+   395|                <td>$0.10 / 1M</td>
+   396|                <td class="highlight">$0.03 / 1M</td>
+   397|                <td class="highlight">70%</td>
+   398|            </tr>
+   399|        </tbody>
+   400|    </table>
+   401|</section>
+   402|
+   403|<!-- Payment -->
+   404|<section class="section">
+   405|    <h2 class="section-title">Pay with USDT</h2>
+   406|    <p class="section-sub">Crypto-native payments. No bank account required.</p>
+   407|    <div class="usdt-section">
+   408|        <div class="usdt-icon">💎</div>
+   409|        <h3>How It Works</h3>
+   410|        <p style="color: var(--text-muted); margin: 1rem 0;">
+   411|            1. Register your account<br>
+   412|            2. Send USDT to your unique deposit address<br>
+   413|            3. Balance credited automatically<br>
+   414|            4. Start calling APIs immediately
+   415|        </p>
+   416|        <p style="color: var(--text-muted); margin-top: 1rem;">
+   417|            Supported networks: <strong style="color: var(--accent);">TRC20</strong> (Tron) · <strong style="color: var(--accent);">ERC20</strong> (Ethereum) · <strong style="color: var(--accent);">BEP20</strong> (BSC)
+   418|        </p>
+   419|        <a href="/login.html" class="btn btn-primary" style="margin-top: 1.5rem;">Create Account & Top Up</a>
+   420|    </div>
+   421|</section>
+   422|
+   423|<!-- Quick Start -->
+   424|<section class="section">
+   425|    <h2 class="section-title">Quick Start</h2>
+   426|    <p class="section-sub">Works with any OpenAI-compatible SDK. Just change the base URL.</p>
+   427|    <div class="code-block">
+   428|        <span class="comment"># Python - works with openai SDK</span><br>
+   429|        <span class="key">from</span> openai <span class="key">import</span> OpenAI<br><br>
+   430|        client = OpenAI(<br>
+   431|        &nbsp;&nbsp;&nbsp;&nbsp;api_key=<span class="string">"your-afriai-key"</span>,<br>
+   432|        &nbsp;&nbsp;&nbsp;&nbsp;base_url=<span class="url">"https://api.afriai.io/v1"</span><br>
+   433|        )<br><br>
+   434|        response = client.chat.completions.create(<br>
+   435|        &nbsp;&nbsp;&nbsp;&nbsp;model=<span class="string">"deepseek-v3"</span>,<br>
+   436|        &nbsp;&nbsp;&nbsp;&nbsp;messages=[{<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: <span class="string">"Hello from Africa!"</span>}]<br>
+   437|        )<br><br>
+   438|        <span class="key">print</span>(response.choices[0].message.content)
+   439|    </div>
+   440|</section>
+   441|
+   442|<!-- FAQ -->
+   443|<section class="section">
+   444|    <h2 class="section-title">FAQ</h2>
+   445|    <div style="max-width: 700px; margin: 2rem auto 0;">
+   446|        <div class="faq-item">
+   447|            <div class="faq-q">What models are available?</div>
+   448|            <div class="faq-a">We offer DeepSeek V3, DeepSeek R1, Qwen Max, Qwen Plus, GLM-4, Doubao (Seed), and more. All OpenAI API compatible.</div>
+   449|        </div>
+   450|        <div class="faq-item">
+   451|            <div class="faq-q">How do I pay without a credit card?</div>
+   452|            <div class="faq-a">We accept USDT on TRC20 (Tron), ERC20 (Ethereum), and BEP20 (BSC). Just send USDT to your account's deposit address and your balance is credited automatically.</div>
+   453|        </div>
+   454|        <div class="faq-item">
+   455|            <div class="faq-q">Is there a free tier?</div>
+   456|            <div class="faq-a">Yes! New accounts get $5 free credits to try all models. No credit card needed.</div>
+   457|        </div>
+   458|        <div class="faq-item">
+   459|            <div class="faq-q">Can I use this with my existing code?</div>
+   460|            <div class="faq-a">Absolutely. Our API is 100% OpenAI compatible. Just change the base_url and api_key in your existing code. Works with Python, Node.js, Go, and any language that supports OpenAI SDK.</div>
+   461|        </div>
+   462|        <div class="faq-item">
+   463|            <div class="faq-q">Where are the servers located?</div>
+   464|            <div class="faq-a">We use optimized global routing with edge nodes to minimize latency for African networks. Primary infrastructure is in Asia with CDN acceleration.</div>
+   465|        </div>
+   466|    </div>
+   467|</section>
+   468|
+   469|<!-- CTA -->
+   470|<section class="hero" style="min-height: 60vh;">
+   471|    <div class="hero-content">
+   472|        <h1 style="font-size: 2.5rem;">Ready to Build?</h1>
+   473|        <p class="subtitle">Join African developers using affordable AI. Get $5 free credits when you sign up.</p>
+   474|        <div class="cta-group">
+   475|            <a href="/login.html" class="btn btn-primary">Get Started — It's Free</a>
+   476|            <a href="https://t.me/afriai" class="btn btn-outline">💬 Telegram Support</a>
+   477|        </div>
+   478|    </div>
+   479|</section>
+   480|
+   481|<!-- Footer -->
+   482|<footer>
+   483|    <p>AfriAI — Affordable AI APIs for Africa</p>
+   484|    <p style="margin-top: 0.5rem;">
+   485|        <a href="/login.html">Sign Up</a> · 
+   486|        <a href="https://t.me/afriai">Telegram</a> · 
+   487|        <a href="mailto:support@afriai.io">Email</a>
+   488|    </p>
+   489|    <p style="margin-top: 1rem; font-size: 0.85rem;">© 2025 AfriAI. All rights reserved.</p>
+   490|</footer>
+   491|
+   492|<script>
+   493|    // FAQ toggle
+   494|    document.querySelectorAll('.faq-q').forEach(q => {
+   495|        q.addEventListener('click', () => {
+   496|            q.parentElement.classList.toggle('open');
+   497|        });
+   498|    });
+   499|    // Smooth scroll
+   500|    document.querySelectorAll('a[href^="#"]').forEach(a => {
+   501|

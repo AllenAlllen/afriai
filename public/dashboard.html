@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AfriAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0F172A; color: #F1F5F9; min-height: 100vh;
+        }
+        /* Nav */
+        .nav {
+            background: #1E293B; padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px; border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky; top: 0; z-index: 10;
+        }
+        .nav-logo {
+            font-size: 1.2rem; font-weight: 700;
+            background: linear-gradient(135deg, #10B981, #60A5FA);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .nav-user {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: #94A3B8; font-size: 0.9rem;
+        }
+        .nav-user img {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid #10B981;
+        }
+        .btn-sm {
+            padding: 0.4rem 1rem; border-radius: 0.4rem;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; border: none; transition: all 0.2s;
+        }
+        .btn-logout { background: rgba(239,68,68,0.1); color: #FCA5A5; }
+        .btn-logout:hover { background: rgba(239,68,68,0.2); }
+
+        /* Layout */
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        /* Stats Cards */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card {
+            background: #1E293B; border-radius: 0.75rem; padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-label { color: #94A3B8; font-size: 0.85rem; margin-bottom: 0.3rem; }
+        .stat-value { font-size: 1.8rem; font-weight: 700; }
+        .stat-value.green { color: #10B981; }
+
+        /* Section */
+        .section {
+            background: #1E293B; border-radius: 0.75rem;
+            padding: 1.5rem; margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .section h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+
+        /* API Key */
+        .apikey-box {
+            display: flex; align-items: center; gap: 0.5rem;
+            background: #0F172A; border-radius: 0.5rem;
+            padding: 0.75rem 1rem; font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        .apikey-box .key {
+            flex: 1; word-break: break-all; color: #10B981;
+        }
+        .btn-copy, .btn-regen {
+            padding: 0.4rem 0.8rem; border-radius: 0.3rem;
+            font-size: 0.8rem; cursor: pointer; border: none;
+            font-weight: 600; transition: all 0.2s;
+        }
+        .btn-copy { background: #10B981; color: #fff; }
+        .btn-copy:hover { background: #059669; }
+        .btn-regen { background: rgba(245,158,11,0.1); color: #F59E0B; margin-left: 0.5rem; }
+        .btn-regen:hover { background: rgba(245,158,11,0.2); }
+
+        /* Deposit */
+        .deposit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 768px) { .deposit-grid { grid-template-columns: 1fr; } }
+        .deposit-info label { display: block; color: #94A3B8; font-size: 0.85rem; margin-bottom: 0.3rem; }
+        .deposit-info input, .deposit-info select {
+            width: 100%; padding: 0.65rem 0.8rem;
+            background: #0F172A; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0.4rem; color: #F1F5F9; font-size: 0.95rem;
+            outline: none; margin-bottom: 0.8rem;
+        }
+        .deposit-info input:focus { border-color: #10B981; }
+        .wallet-address {
+            background: #0F172A; border-radius: 0.4rem;
+            padding: 0.65rem 0.8rem; margin-bottom: 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem; color: #F59E0B;
+            word-break: break-all; cursor: pointer;
+            border: 1px dashed rgba(245,158,11,0.3);
+            transition: all 0.2s;
+        }
+        .wallet-address:hover { border-color: #F59E0B; background: rgba(245,158,11,0.05); }
+        .wallet-label { color: #94A3B8; font-size: 0.8rem; margin-bottom: 0.2rem; }
+        .btn-deposit {
+            width: 100%; padding: 0.75rem;
+            background: #10B981; color: #fff;
+            border: none; border-radius: 0.5rem;
+            font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-deposit:hover { background: #059669; }
+        .deposit-note {
+            color: #94A3B8; font-size: 0.8rem;
+            margin-top: 0.8rem; line-height: 1.5;
+        }
+
+        /* Quick Start Code */
+        .code-block {
+            background: #0d1117; border-radius: 0.5rem;
+            padding: 1.2rem; font-family: 'Courier New', monospace;
+            font-size: 0.85rem; line-height: 1.7; overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .code-block .c { color: #6a737d; }
+        .code-block .k { color: #ff7b72; }
+        .code-block .s { color: #a5d6ff; }
+        .code-block .u { color: #7ee787; }
+
+        /* Deposits Table */
+        .deposits-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .deposits-table th {
+            text-align: left; padding: 0.6rem 0.8rem;
+            color: #94A3B8; font-weight: 500; font-size: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .deposits-table td {
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .status-badge {
+            padding: 0.2rem 0.6rem; border-radius: 1rem;
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .status-pending { background: rgba(245,158,11,0.15); color: #F59E0B; }
+        .status-confirmed { background: rgba(16,185,129,0.15); color: #10B981; }
+        .status-rejected { background: rgba(239,68,68,0.15); color: #EF4444; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: #10B981; color: #fff; padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem; font-weight: 600;
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.3s; z-index: 100;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Loading */
+        .loading { text-align: center; padding: 3rem; color: #94A3B8; }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .tab {
+            padding: 0.75rem 1.5rem; cursor: pointer;
+            color: #94A3B8; font-weight: 500; font-size: 0.95rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab.active { color: #10B981; border-bottom-color: #10B981; }
+        .tab:hover { color: #F1F5F9; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+    <a href="/" class="nav-logo">🌍 AfriAI</a>
+    <div class="nav-right">
+        <div class="nav-user" id="nav-user">
+            <img id="user-avatar" src="" alt="" style="display:none;">
+            <span id="user-email">Loading...</span>
+        </div>
+        <button class="btn-sm btn-logout" onclick="signOut()">Sign Out</button>
+    </div>
+</nav>
+
+<div class="container" id="app" style="display:none;">
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-label">Balance</div>
+            <div class="stat-value green" id="stat-balance">$0.00</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Monthly Requests</div>
+            <div class="stat-value" id="stat-requests">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Monthly Tokens</div>
+            <div class="stat-value" id="stat-tokens">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Monthly Cost</div>
+            <div class="stat-value" id="stat-cost">$0.00</div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('apikey')">API Key</div>
+        <div class="tab" onclick="switchTab('deposit')">Top Up</div>
+        <div class="tab" onclick="switchTab('quickstart')">Quick Start</div>
+        <div class="tab" onclick="switchTab('history')">History</div>
+    </div>
+
+    <!-- Tab: API Key -->
+    <div id="tab-apikey" class="tab-content active">
+        <div class="section">
+            <h3>🔑 Your API Key</h3>
+            <p style="color:#94A3B8; font-size:0.9rem; margin-bottom:1rem;">
+                Use this key to authenticate API requests. Keep it secret!
+            </p>
+            <div class="apikey-box">
+                <span class="key" id="apikey-display">Click "Generate" to create your API key</span>
+                <button class="btn-copy" onclick="copyKey()">Copy</button>
+                <button class="btn-regen" onclick="regenKey()">↻ Regenerate</button>
+            </div>
+            <div style="margin-top:1rem;">
+                <button class="btn-copy" onclick="generateKey()" id="btn-generate">Generate API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Deposit -->
+    <div id="tab-deposit" class="tab-content">
+        <div class="section">
+            <h3>💎 Top Up with USDT</h3>
+            <div class="deposit-grid">
+                <div class="deposit-info">
+                    <label>Amount (USD)</label>
+                    <input type="number" id="deposit-amount" min="1" step="0.01" placeholder="10.00">
+
+                    <label>Network</label>
+                    <select id="deposit-network">
+                        <option value="TRC20">TRC20 (Tron) — Low fees</option>
+                        <option value="ERC20">ERC20 (Ethereum)</option>
+                        <option value="BEP20">BEP20 (BSC)</option>
+                    </select>
+
+                    <label>Transaction Hash (optional)</label>
+                    <input type="text" id="deposit-tx" placeholder="Paste tx hash after sending">
+
+                    <button class="btn-deposit" onclick="submitDeposit()">Submit Deposit</button>
+
+                    <p class="deposit-note">
+                        💡 Send USDT to the address shown on the right.<br>
+                        After sending, paste the transaction hash and submit.<br>
+                        Balance will be credited within minutes after verification.
+                    </p>
+                </div>
+                <div>
+                    <div class="wallet-label">Send USDT to this address:</div>
+                    <div class="wallet-address" id="addr-TRC20" onclick="copyAddr('TRC20')">Loading...</div>
+                    <div class="wallet-label" style="margin-top:0.5rem;">ERC20 (Ethereum):</div>
+                    <div class="wallet-address" id="addr-ERC20" onclick="copyAddr('ERC20')">Loading...</div>
+                    <div class="wallet-label" style="margin-top:0.5rem;">BEP20 (BSC):</div>
+                    <div class="wallet-address" id="addr-BEP20" onclick="copyAddr('BEP20')">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Quick Start -->
+    <div id="tab-quickstart" class="tab-content">
+        <div class="section">
+            <h3>⚡ Quick Start Guide</h3>
+            <p style="color:#94A3B8; margin-bottom:1rem;">Works with any OpenAI-compatible SDK. Just change the base URL.</p>
+
+            <h4 style="margin-bottom:0.5rem; color:#10B981;">Python</h4>
+            <div class="code-block">
+<span class="c"># pip install openai</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    api_key=<span class="s">"YOUR_AFRIAI_API_KEY"</span>,
+    base_url=<span class="u">"http://43.133.178.247/v1"</span>
+)
+
+response = client.chat.completions.create(
+    model=<span class="s">"deepseek-v3"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello!"</span>}]
+)
+<span class="k">print</span>(response.choices[0].message.content)
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.5rem; color:#10B981;">Node.js</h4>
+            <div class="code-block">
+<span class="c">// npm install openai</span>
+<span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">'openai'</span>;
+
+<span class="k">const</span> client = <span class="k">new</span> OpenAI({
+    apiKey: <span class="s">'YOUR_AFRIAI_API_KEY'</span>,
+    baseURL: <span class="u">'http://43.133.178.247/v1'</span>,
+});
+
+<span class="k">const</span> res = <span class="k">await</span> client.chat.completions.create({
+    model: <span class="s">'deepseek-v3'</span>,
+    messages: [{ role: <span class="s">'user'</span>, content: <span class="s">'Hello!'</span> }],
+});
+console.log(res.choices[0].message.content);
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.5rem; color:#10B981;">cURL</h4>
+            <div class="code-block">
+curl http://43.133.178.247/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer YOUR_AFRIAI_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "model": "deepseek-v3",
+    "messages": [{"role": "user", "content": "Hello!"}]
+  }'</span>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.5rem; color:#10B981;">Available Models</h4>
+            <table class="deposits-table">
+                <thead><tr><th>Model</th><th>Description</th><th>Price</th></tr></thead>
+                <tbody>
+                    <tr><td style="color:#10B981;">deepseek-v3</td><td>Flagship, GPT-4 class</td><td>$0.80/1M tokens</td></tr>
+                    <tr><td style="color:#10B981;">deepseek-r1</td><td>Reasoning model</td><td>$1.50/1M tokens</td></tr>
+                    <tr><td style="color:#10B981;">qwen-max</td><td>Multilingual, strong</td><td>$1.20/1M tokens</td></tr>
+                    <tr><td style="color:#10B981;">qwen-plus</td><td>Fast, affordable</td><td>$0.35/1M tokens</td></tr>
+                    <tr><td style="color:#10B981;">glm-4</td><td>Business & education</td><td>$1.00/1M tokens</td></tr>
+                    <tr><td style="color:#10B981;">doubao-pro</td><td>Ultra-low cost</td><td>$0.25/1M tokens</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab: History -->
+    <div id="tab-history" class="tab-content">
+        <div class="section">
+            <h3>📜 Deposit History</h3>
+            <table class="deposits-table" id="deposits-table">
+                <thead>
+                    <tr><th>Date</th><th>Amount</th><th>Network</th><th>TX Hash</th><th>Status</th></tr>
+                </thead>
+                <tbody id="deposits-body">
+                    <tr><td colspan="5" style="color:#94A3B8; text-align:center;">No deposits yet</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Loading -->
+<div class="loading" id="loading">
+    <p>Loading dashboard...</p>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+    const API_BASE = '';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUser = null;
+    let currentToken = null;
+
+    // ====== Auth Check ======
+    async function init() {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) {
+            window.location.href = '/login.html';
+            return;
+        }
+        currentUser = session.user;
+        currentToken = session.access_token;
+
+        // Show user info
+        document.getElementById('user-email').textContent = currentUser.email;
+        const avatar = currentUser.user_metadata?.avatar_url;
+        if (avatar) {
+            const img = document.getElementById('user-avatar');
+            img.src = avatar; img.style.display = 'block';
+        }
+
+        // Load data
+        await loadDashboard();
+        await loadDepositAddresses();
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+    }
+
+    // ====== Dashboard Data ======
+    async function loadDashboard() {
+        try {
+            const res = await fetch(`${API_BASE}/api/dashboard`, {
+                headers: { 'Authorization': `Bearer ${currentToken}` }
+            });
+            if (!res.ok) throw new Error('Failed to load');
+            const data = await res.json();
+
+            document.getElementById('stat-balance').textContent = '$' + (data.balance_cents / 100).toFixed(2);
+            document.getElementById('stat-requests').textContent = data.monthly_requests?.toLocaleString() || '0';
+            document.getElementById('stat-tokens').textContent = data.monthly_tokens ? (data.monthly_tokens / 1000).toFixed(1) + 'K' : '0';
+            document.getElementById('stat-cost').textContent = '$' + ((data.monthly_cost_cents || 0) / 100).toFixed(2);
+
+            if (data.oneapi_token) {
+                document.getElementById('apikey-display').textContent = data.oneapi_token;
+                document.getElementById('btn-generate').style.display = 'none';
+            }
+        } catch (err) {
+            console.error('Dashboard error:', err);
+        }
+    }
+
+    // ====== API Key ======
+    async function generateKey() {
+        const res = await fetch(`${API_BASE}/api/user/apikey`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${currentToken}`, 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        document.getElementById('apikey-display').textContent = data.apiKey;
+        document.getElementById('btn-generate').style.display = 'none';
+        toast('API Key generated!');
+    }
+
+    async function regenKey() {
+        if (!confirm('Regenerate API Key? The old key will stop working immediately.')) return;
+        const res = await fetch(`${API_BASE}/api/user/apikey`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+        });
+        const data = await res.json();
+        document.getElementById('apikey-display').textContent = data.apiKey;
+        toast('New API Key generated!');
+    }
+
+    function copyKey() {
+        const key = document.getElementById('apikey-display').textContent;
+        if (key.includes('Click')) return;
+        navigator.clipboard.writeText(key);
+        toast('Copied!');
+    }
+
+    // ====== Deposit ======
+    async function loadDepositAddresses() {
+        const res = await fetch(`${API_BASE}/api/deposit/address`, {
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+        });
+        const addrs = await res.json();
+        for (const [net, addr] of Object.entries(addrs)) {
+            const el = document.getElementById(`addr-${net}`);
+            if (el) el.textContent = addr;
+        }
+    }
+
+    function copyAddr(network) {
+        const addr = document.getElementById(`addr-${network}`).textContent;
+        navigator.clipboard.writeText(addr);
+        toast(`${network} address copied!`);
+    }
+
+    async function submitDeposit() {
+        const amount = parseFloat(document.getElementById('deposit-amount').value);
+        const network = document.getElementById('deposit-network').value;
+        const txHash = document.getElementById('deposit-tx').value;
+
+        if (!amount || amount < 1) { toast('Minimum deposit is $1'); return; }
+
+        const res = await fetch(`${API_BASE}/api/deposit`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${currentToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount_usd: amount, network, tx_hash: txHash })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            toast('Deposit submitted! Balance will be credited after verification.');
+            loadDeposits();
+        } else {
+            toast(data.error || 'Error submitting deposit');
+        }
+    }
+
+    async function loadDeposits() {
+        const res = await fetch(`${API_BASE}/api/deposits`, {
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+        });
+        const deposits = await res.json();
+        const tbody = document.getElementById('deposits-body');
+        if (deposits.length === 0) return;
+
+        tbody.innerHTML = deposits.map(d => `
+            <tr>
+                <td>${new Date(d.created_at).toLocaleDateString()}</td>
+                <td>$${(d.amount_cents / 100).toFixed(2)}</td>
+                <td>${d.network}</td>
+                <td style="font-family:monospace; font-size:0.8rem;">${d.tx_hash ? d.tx_hash.slice(0,16) + '...' : '-'}</td>
+                <td><span class="status-badge status-${d.status}">${d.status}</span></td>
+            </tr>
+        `).join('');
+    }
+
+    // ====== Tabs ======
+    function switchTab(name) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById(`tab-${name}`).classList.add('active');
+
+        if (name === 'history') loadDeposits();
+    }
+
+    // ====== Utils ======
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg; el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    async function signOut() {
+        await supabase.auth.signOut();
+        window.location.href = '/';
+    }
+
+    // ====== Init ======
+    init();
+</script>
+
+</body>
+</html>
