@@ -373,22 +373,58 @@ curl http://43.133.178.247/v1/chat/completions \
     const API_BASE = '';
 
     const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Check for wallet JWT token
+    function getAuthToken() {
+        return new Promise(async (resolve) => {
+            // First check wallet token in localStorage
+            const walletToken = localStorage.getItem('afriai_token');
+            if (walletToken) {
+                // Verify it's still valid
+                try {
+                    const res = await fetch('/api/auth/me', {
+                        headers: { 'Authorization': 'Bearer ' + walletToken }
+                    });
+                    if (res.ok) { resolve(walletToken); return; }
+                } catch(e) {}
+                localStorage.removeItem('afriai_token');
+            }
+            // Fall back to Supabase session
+            const { data: { session } } = await supabase.auth.getSession();
+            resolve(session?.access_token || null);
+        });
+    }
     let currentUser = null;
     let currentToken = null;
 
     // ====== Auth Check ======
     async function init() {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) {
+        // Check wallet token first
+        const walletToken = localStorage.getItem('afriai_token');
+        if (walletToken) {
+            currentToken = walletToken;
+            currentUser = JSON.parse(localStorage.getItem('afriai_user') || '{}');
+            document.getElementById('user-email').textContent = currentUser.wallet_address
+                ? currentUser.wallet_address.slice(0,6) + '...' + currentUser.wallet_address.slice(-4)
+                : 'Wallet User';
+        } else {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.href = '/login.html';
+                return;
+            }
+            currentUser = session.user;
+            currentToken = session.access_token;
+        currentToken = await getAuthToken();
+        if (!currentToken) {
             window.location.href = '/login.html';
             return;
         }
-        currentUser = session.user;
-        currentToken = session.access_token;
-
         // Show user info
-        document.getElementById('user-email').textContent = currentUser.email;
-        const avatar = currentUser.user_metadata?.avatar_url;
+        if (currentUser.email) {
+            document.getElementById('user-email').textContent = currentUser.email;
+        }
+        const avatar = currentUser.user_metadata?.avatar_url || currentUser.avatar_url;
         if (avatar) {
             const img = document.getElementById('user-avatar');
             img.src = avatar; img.style.display = 'block';
@@ -531,6 +567,8 @@ curl http://43.133.178.247/v1/chat/completions \
     }
 
     async function signOut() {
+        localStorage.removeItem('afriai_token');
+        localStorage.removeItem('afriai_user');
         await supabase.auth.signOut();
         window.location.href = '/';
     }

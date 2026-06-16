@@ -8,90 +8,85 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0F172A;
-            color: #F1F5F9;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #0F172A; color: #F1F5F9;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
         }
-        .login-container {
-            width: 100%; max-width: 420px; padding: 2rem;
-        }
-        .logo {
-            text-align: center; margin-bottom: 2rem;
-        }
+        .login-container { width: 100%; max-width: 440px; padding: 2rem; }
+        .logo { text-align: center; margin-bottom: 2rem; }
         .logo h1 {
             font-size: 1.8rem;
             background: linear-gradient(135deg, #10B981, #60A5FA);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .logo p { color: #94A3B8; margin-top: 0.3rem; font-size: 0.95rem; }
         .card {
-            background: #1E293B;
-            border-radius: 1rem;
-            padding: 2.5rem 2rem;
-            border: 1px solid rgba(255,255,255,0.05);
+            background: #1E293B; border-radius: 1rem;
+            padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.05);
         }
-        .card h2 {
-            text-align: center; margin-bottom: 0.5rem; font-size: 1.4rem;
-        }
-        .card .subtitle {
-            text-align: center; color: #94A3B8;
-            margin-bottom: 2rem; font-size: 0.9rem;
-        }
-        /* Google OAuth Button */
+        .card h2 { text-align: center; margin-bottom: 0.5rem; font-size: 1.4rem; }
+        .card .subtitle { text-align: center; color: #94A3B8; margin-bottom: 2rem; font-size: 0.9rem; }
+
+        /* Google Button */
         .btn-google {
-            width: 100%; padding: 0.85rem;
-            background: #fff; color: #333;
-            border: none; border-radius: 0.5rem;
-            font-size: 1rem; font-weight: 600;
-            cursor: pointer; display: flex;
-            align-items: center; justify-content: center;
+            width: 100%; padding: 0.85rem; background: #fff; color: #333;
+            border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
             gap: 0.7rem; transition: all 0.2s;
         }
         .btn-google:hover { background: #f1f5f9; transform: translateY(-1px); }
         .btn-google svg { width: 20px; height: 20px; }
+
         .divider {
-            display: flex; align-items: center;
-            margin: 1.5rem 0; color: #64748B; font-size: 0.85rem;
+            display: flex; align-items: center; margin: 1.5rem 0;
+            color: #64748B; font-size: 0.85rem;
         }
         .divider::before, .divider::after {
             content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08);
         }
         .divider span { padding: 0 1rem; }
+
+        /* Wallet Buttons */
+        .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
+        .btn-wallet {
+            padding: 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03); color: #F1F5F9;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-wallet:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+        .btn-wallet .chain-icon { font-size: 1.3rem; }
+        .btn-wallet.eth { border-color: rgba(98,126,234,0.3); }
+        .btn-wallet.eth:hover { border-color: #627EEA; background: rgba(98,126,234,0.1); }
+        .btn-wallet.sol { border-color: rgba(153,69,255,0.3); }
+        .btn-wallet.sol:hover { border-color: #9945FF; background: rgba(153,69,255,0.1); }
+        .btn-wallet.bnb { border-color: rgba(243,186,47,0.3); }
+        .btn-wallet.bnb:hover { border-color: #F3BA2F; background: rgba(243,186,47,0.1); }
+        .btn-wallet.trx { border-color: rgba(239,48,56,0.3); }
+        .btn-wallet.trx:hover { border-color: #EF3038; background: rgba(239,48,56,0.1); }
+        .btn-wallet:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
         /* Email Form */
         .form-group { margin-bottom: 1rem; }
-        .form-group label {
-            display: block; margin-bottom: 0.4rem;
-            font-size: 0.9rem; color: #94A3B8;
-        }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: #94A3B8; }
         .form-group input {
             width: 100%; padding: 0.75rem 1rem;
             background: #0F172A; border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 0.5rem; color: #F1F5F9;
-            font-size: 1rem; outline: none;
+            border-radius: 0.5rem; color: #F1F5F9; font-size: 1rem; outline: none;
             transition: border-color 0.2s;
         }
         .form-group input:focus { border-color: #10B981; }
         .btn-email {
-            width: 100%; padding: 0.85rem;
-            background: #10B981; color: #fff;
-            border: none; border-radius: 0.5rem;
-            font-size: 1rem; font-weight: 600;
-            cursor: pointer; transition: all 0.2s;
-            margin-top: 0.5rem;
+            width: 100%; padding: 0.85rem; background: #10B981; color: #fff;
+            border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
         }
         .btn-email:hover { background: #059669; }
-        .toggle-mode {
-            text-align: center; margin-top: 1.5rem;
-            font-size: 0.9rem; color: #94A3B8;
-        }
-        .toggle-mode a {
-            color: #10B981; text-decoration: none; cursor: pointer;
-        }
+
+        .toggle-mode { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #94A3B8; }
+        .toggle-mode a { color: #10B981; text-decoration: none; cursor: pointer; }
         .toggle-mode a:hover { text-decoration: underline; }
+
         .error-msg {
             background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
             color: #FCA5A5; padding: 0.75rem; border-radius: 0.5rem;
@@ -102,11 +97,26 @@
             color: #6EE7B7; padding: 0.75rem; border-radius: 0.5rem;
             font-size: 0.9rem; margin-bottom: 1rem; display: none;
         }
-        .back-link {
-            text-align: center; margin-top: 1.5rem;
-        }
+        .back-link { text-align: center; margin-top: 1.5rem; }
         .back-link a { color: #94A3B8; text-decoration: none; font-size: 0.9rem; }
         .back-link a:hover { color: #10B981; }
+
+        /* Wallet connecting state */
+        .wallet-status {
+            text-align: center; padding: 1rem; margin-top: 1rem;
+            background: rgba(16,185,129,0.05); border-radius: 0.5rem;
+            border: 1px solid rgba(16,185,129,0.15); display: none;
+            font-size: 0.9rem; color: #6EE7B7;
+        }
+        .wallet-status.error { background: rgba(239,68,68,0.05); border-color: rgba(239,68,68,0.15); color: #FCA5A5; }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid rgba(16,185,129,0.3); border-top-color: #10B981;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+            vertical-align: middle; margin-right: 0.5rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -131,9 +141,29 @@
                     Continue with Google
                 </button>
 
-                <div class="divider"><span>or sign in with email</span></div>
+                <!-- Wallet Login -->
+                <div class="divider"><span>or connect your wallet</span></div>
+
+                <div class="wallet-grid">
+                    <button class="btn-wallet eth" onclick="connectWallet('ethereum')">
+                        <span class="chain-icon">⟠</span> Ethereum
+                    </button>
+                    <button class="btn-wallet sol" onclick="connectWallet('solana')">
+                        <span class="chain-icon">◎</span> Solana
+                    </button>
+                    <button class="btn-wallet bnb" onclick="connectWallet('bnb')">
+                        <span class="chain-icon">⬡</span> BNB Chain
+                    </button>
+                    <button class="btn-wallet trx" onclick="connectWallet('tron')">
+                        <span class="chain-icon">⚡</span> Tron
+                    </button>
+                </div>
+
+                <div id="wallet-status" class="wallet-status"></div>
 
                 <!-- Email Sign In -->
+                <div class="divider"><span>or sign in with email</span></div>
+
                 <form onsubmit="signInWithEmail(event)">
                     <div class="form-group">
                         <label>Email</label>
@@ -164,6 +194,23 @@
                     Sign up with Google
                 </button>
 
+                <div class="divider"><span>or connect wallet</span></div>
+
+                <div class="wallet-grid">
+                    <button class="btn-wallet eth" onclick="connectWallet('ethereum')">
+                        <span class="chain-icon">⟠</span> Ethereum
+                    </button>
+                    <button class="btn-wallet sol" onclick="connectWallet('solana')">
+                        <span class="chain-icon">◎</span> Solana
+                    </button>
+                    <button class="btn-wallet bnb" onclick="connectWallet('bnb')">
+                        <span class="chain-icon">⬡</span> BNB Chain
+                    </button>
+                    <button class="btn-wallet trx" onclick="connectWallet('tron')">
+                        <span class="chain-icon">⚡</span> Tron
+                    </button>
+                </div>
+
                 <div class="divider"><span>or sign up with email</span></div>
 
                 <form onsubmit="signUpWithEmail(event)">
@@ -188,17 +235,16 @@
             </div>
         </div>
 
-        <div class="back-link">
-            <a href="/">← Back to home</a>
-        </div>
+        <div class="back-link"><a href="/">← Back to home</a></div>
     </div>
 
     <!-- Supabase JS SDK -->
     <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script>
-        // ===== 配置 (替换为你的 Supabase 项目信息) =====
+        // ===== 配置 =====
         const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
         const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+        const API_BASE = '';
 
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -207,57 +253,163 @@
             if (session) window.location.href = '/dashboard.html';
         });
 
-        // Google OAuth
+        // ====== Google OAuth ======
         async function signInWithGoogle() {
             const { error } = await supabase.auth.signInWithOAuth({
                 provider: 'google',
-                options: {
-                    redirectTo: window.location.origin + '/dashboard.html'
-                }
+                options: { redirectTo: window.location.origin + '/dashboard.html' }
             });
             if (error) showError(error.message);
         }
 
-        // Email Sign In
+        // ====== Email Auth ======
         async function signInWithEmail(e) {
             e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            const { error } = await supabase.auth.signInWithPassword({ email, password });
-            if (error) {
-                showError(error.message);
-            } else {
-                window.location.href = '/dashboard.html';
-            }
+            const { error } = await supabase.auth.signInWithPassword({
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+            });
+            if (error) showError(error.message);
+            else window.location.href = '/dashboard.html';
         }
 
-        // Email Sign Up
         async function signUpWithEmail(e) {
             e.preventDefault();
-            const name = document.getElementById('signup-name').value;
-            const email = document.getElementById('signup-email').value;
-            const password = document.getElementById('signup-password').value;
-
             const { error } = await supabase.auth.signUp({
-                email, password,
-                options: { data: { full_name: name } }
+                email: document.getElementById('signup-email').value,
+                password: document.getElementById('signup-password').value,
+                options: { data: { full_name: document.getElementById('signup-name').value } }
             });
-            if (error) {
-                showError2(error.message);
-            } else {
-                showSuccess2('Check your email to confirm your account!');
+            if (error) showError2(error.message);
+            else showSuccess2('Check your email to confirm your account!');
+        }
+
+        // ====== Wallet Login ======
+        const WALLET_DETECT = {
+            ethereum: () => window.ethereum && !window.ethereum.isTronLink && !window.ethereum.isBinance,
+            bnb: () => window.BinanceChain || (window.ethereum && window.ethereum.isBinance),
+            tron: () => window.tronWeb || window.tronLink,
+            solana: () => window.solana || window.phantom?.solana,
+        };
+
+        function showWalletStatus(msg, isError = false) {
+            const el = document.getElementById('wallet-status');
+            el.style.display = 'block';
+            el.className = 'wallet-status' + (isError ? ' error' : '');
+            el.innerHTML = msg;
+        }
+
+        async function connectWallet(chain) {
+            const btn = event.target.closest('.btn-wallet');
+            btn.disabled = true;
+            showWalletStatus('<span class="spinner"></span>Connecting wallet...');
+
+            try {
+                let address;
+
+                if (chain === 'ethereum') {
+                    if (!window.ethereum) {
+                        showWalletStatus('Please install <a href="https://metamask.io" target="_blank" style="color:#10B981;">MetaMask</a>', true);
+                        btn.disabled = false; return;
+                    }
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    address = accounts[0];
+
+                } else if (chain === 'bnb') {
+                    const provider = window.BinanceChain || window.ethereum;
+                    if (!provider) {
+                        showWalletStatus('Please install <a href="https://www.bnbchain.org/en/wallet" target="_blank" style="color:#10B981;">BNB Wallet</a>', true);
+                        btn.disabled = false; return;
+                    }
+                    const accounts = await provider.request({ method: 'eth_requestAccounts' });
+                    address = accounts[0];
+
+                } else if (chain === 'tron') {
+                    if (!window.tronWeb && !window.tronLink) {
+                        showWalletStatus('Please install <a href="https://www.tronlink.org" target="_blank" style="color:#10B981;">TronLink</a>', true);
+                        btn.disabled = false; return;
+                    }
+                    // Wait for tronWeb to be ready
+                    if (!window.tronWeb?.defaultAddress?.base58) {
+                        await new Promise(r => setTimeout(r, 2000));
+                    }
+                    address = window.tronWeb?.defaultAddress?.base58 || window.tronLink?.tronWeb?.defaultAddress?.base58;
+                    if (!address) {
+                        showWalletStatus('Please unlock TronLink and try again', true);
+                        btn.disabled = false; return;
+                    }
+
+                } else if (chain === 'solana') {
+                    const provider = window.phantom?.solana || window.solana;
+                    if (!provider) {
+                        showWalletStatus('Please install <a href="https://phantom.app" target="_blank" style="color:#10B981;">Phantom</a>', true);
+                        btn.disabled = false; return;
+                    }
+                    const resp = await provider.connect();
+                    address = resp.publicKey.toString();
+                }
+
+                showWalletStatus('<span class="spinner"></span>Requesting signature...');
+
+                // 1. Get nonce from server
+                const nonceRes = await fetch(`${API_BASE}/api/wallet/nonce`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, chain })
+                });
+                const { message } = await nonceRes.json();
+
+                // 2. Sign the message
+                let signature;
+
+                if (chain === 'ethereum' || chain === 'bnb') {
+                    signature = await window.ethereum.request({
+                        method: 'personal_sign',
+                        params: [message, address]
+                    });
+                } else if (chain === 'tron') {
+                    signature = await window.tronWeb.trx.sign(window.tronWeb.toHex(message).toString());
+                } else if (chain === 'solana') {
+                    const encodedMsg = new TextEncoder().encode(message);
+                    const signed = await provider.signMessage(encodedMsg, 'utf8');
+                    signature = Buffer.from(signed.signature).toString('base64');
+                }
+
+                showWalletStatus('<span class="spinner"></span>Verifying...');
+
+                // 3. Verify signature and get JWT
+                const verifyRes = await fetch(`${API_BASE}/api/wallet/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address, chain, message, signature })
+                });
+                const data = await verifyRes.json();
+
+                if (!verifyRes.ok) {
+                    showWalletStatus(data.error || 'Verification failed', true);
+                    btn.disabled = false; return;
+                }
+
+                // 4. Store token and redirect
+                localStorage.setItem('afriai_token', data.token);
+                localStorage.setItem('afriai_user', JSON.stringify(data.user));
+                showWalletStatus('✅ Connected! Redirecting...');
+                setTimeout(() => window.location.href = '/dashboard.html', 800);
+
+            } catch (err) {
+                console.error('Wallet error:', err);
+                showWalletStatus(err.message || 'Connection failed', true);
+                btn.disabled = false;
             }
         }
 
-        // Toggle Sign In / Sign Up
+        // ====== Utils ======
         function toggleMode() {
-            const signin = document.getElementById('signin-mode');
-            const signup = document.getElementById('signup-mode');
-            signin.style.display = signin.style.display === 'none' ? 'block' : 'none';
-            signup.style.display = signup.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('signin-mode').style.display =
+                document.getElementById('signin-mode').style.display === 'none' ? 'block' : 'none';
+            document.getElementById('signup-mode').style.display =
+                document.getElementById('signup-mode').style.display === 'none' ? 'block' : 'none';
         }
-
         function showError(msg) {
             const el = document.getElementById('error-msg');
             el.textContent = msg; el.style.display = 'block';
